@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Sightline · Find the best seat in any IMAX theatre</title>
+    <meta name="description" content="Sit in any seat of 1,500 IMAX theatres worldwide: a 360° view from human eye height and a ranking of every seat. Unofficial; not affiliated with IMAX Corporation." />
+    <meta property="og:title" content="Sightline · Find the best seat in any IMAX theatre" />
+    <meta property="og:description" content="A 360° view from every seat of 1,500 IMAX theatres worldwide, with every seat ranked." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M12 22c13-6 27-6 40 0' stroke='%23f3d9a4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='6' fill='%23f3d9a4'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+      <div class="vignette"></div>
+
+      <header class="topbar">
+        <div class="brand"><span class="dot"></span>Sightline</div>
+
+        <button class="picker glass" id="pickerBtn" aria-haspopup="listbox">
+          <span class="pick-txt"><span id="theaterName">—</span><span id="theaterPlace"></span></span>
+          <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="seg glass" id="modeSeg">
+          <div class="seg-thumb"></div>
+          <button data-mode="pov" class="active">Seat</button>
+          <button data-mode="overview">Room</button>
+        </div>
+      </header>
+
+      <div class="sheet glass" id="sheet">
+        <input id="sheetSearch" type="search" placeholder="Search a country, city or cinema" autocomplete="off" spellcheck="false" />
+        <div class="sheet-body" id="sheetBody" role="listbox"></div>
+      </div>
+
+      <div class="dock">
+        <div class="card glass" id="seatCard">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff6e0" />
+                  <stop offset="1" stop-color="#e2b96f" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="28" class="ring-bg" />
+              <circle cx="32" cy="32" r="28" class="ring-fg" id="ringFg" />
+            </svg>
+            <span class="score" id="scoreNum">—</span>
+          </div>
+          <div class="seat-text">
+            <div class="seat-title" id="seatTitle">—</div>
+            <div class="seat-sub" id="seatSub">—</div>
+          </div>
+          <button class="best" id="bestBtn">Best seat</button>
+          <button class="icon on" id="audienceBtn" aria-label="Audience" title="Hide audience">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><circle cx="7" cy="7" r="2.6"/><path d="M2 16c0-2.9 2.2-4.8 5-4.8s5 1.9 5 4.8z"/><circle cx="14" cy="7.6" r="2.1" opacity=".6"/><path d="M13.2 11.4c.3 0 .5-.1.8-.1 2.4 0 4 1.7 4 4.7h-4.6c0-1.9-.1-3.4-.2-4.6z" opacity=".6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="minimap glass">
+        <canvas id="seatMap"></canvas>
+      </div>
+
+      <div class="hint" id="hint">Drag to look around · Click a seat to move</div>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
